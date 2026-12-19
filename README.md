@@ -1,92 +1,110 @@
-# QuantLab 📈
+# QuantLab
 
-**An open-source quantitative trading strategy backtesting engine built with Python.**
+### Quantitative Trading Strategy Backtesting Engine
 
-QuantLab is a quantitative finance project designed to develop, backtest, analyze, and compare algorithmic trading strategies using historical market data.
+QuantLab is a Python-based quantitative backtesting engine designed to download historical market data, generate trading signals, simulate portfolio execution and evaluate trading strategy performance.
 
-The project aims to provide a structured environment for testing trading ideas, evaluating portfolio performance, and understanding the relationship between returns and risk.
+The project focuses on modular architecture, realistic trade execution, transaction costs and performance analysis.
 
----
+## Features
 
-## 🎯 Project Objectives
+- **Historical Data:** Downloads historical stock market data using Yahoo Finance.
+- **Data Processing:** Cleans and validates market data.
+- **Technical Strategies:** Implements a Simple Moving Average (SMA) crossover strategy.
+- **Portfolio Management:** Tracks cash, shares, portfolio value and transaction fees.
+- **Trade Execution:** Executes signals at the next trading day's opening price to reduce look-ahead bias.
+- **Transaction Costs:** Accounts for trading fees during portfolio execution.
+- **Performance Analytics:** Calculates returns, CAGR, volatility, Sharpe ratio, maximum drawdown and trade statistics.
+- **Automated Testing:** Uses pytest to validate core modules.
+- **Data Export:** Saves equity curves, trade history and performance metrics as CSV files.
 
-- Build a custom Python-based backtesting engine.
-- Retrieve and process historical financial market data.
-- Develop and evaluate systematic trading strategies.
-- Measure portfolio performance and risk.
-- Visualize strategy performance through interactive charts.
-- Compare multiple strategies against market benchmarks.
+## Technology Stack
 
-## ⚙️ Technology Stack
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- yfinance
+- pytest
 
-| Technology | Purpose                     |
-| ---------- | --------------------------- |
-| Python     | Core programming language   |
-| Pandas     | Financial data manipulation |
-| NumPy      | Numerical computation       |
-| yfinance   | Historical market data      |
-| Matplotlib | Data visualization          |
-| Plotly     | Interactive charts          |
-| Streamlit  | Interactive dashboard       |
-| Pytest     | Automated testing           |
-
-## 📊 Planned Trading Strategies
-
-| Strategy        | Description                         | Status     |
-| --------------- | ----------------------------------- | ---------- |
-| SMA Crossover   | Moving average trend-following      | 🔜 Planned |
-| RSI             | Momentum and mean-reversion signals | 🔜 Planned |
-| Bollinger Bands | Volatility-based trading            | 🔜 Planned |
-| MACD            | Trend and momentum analysis         | 🔜 Planned |
-
-## 📈 Performance Metrics
-
-QuantLab aims to evaluate strategies using:
-
-- Total Return
-- Annualized Return (CAGR)
-- Sharpe Ratio
-- Sortino Ratio
-- Maximum Drawdown
-- Annualized Volatility
-- Win Rate
-- Profit Factor
-
-## 🏗️ Project Structure
+## Project Structure
 
 ```text
 QuantLab/
 │
-├── data/
-│   ├── historical/
-│   └── processed/
-│
-├── strategies/
-│   ├── sma_crossover.py
-│   ├── rsi.py
-│   ├── bollinger_bands.py
-│   └── macd.py
-│
-├── engine/
-│   ├── backtester.py
-│   ├── portfolio.py
-│   ├── execution.py
+├── analysis/
+│   ├── __init__.py
+│   ├── data_analysis.py
 │   └── performance.py
 │
-├── analysis/
-│   ├── metrics.py
-│   └── visualization.py
+├── data/
+│   ├── historical/
+│   ├── processed/
+│   ├── __init__.py
+│   └── data_loader.py
 │
-├── dashboard/
-│   └── app.py
+├── engine/
+│   ├── __init__.py
+│   ├── portfolio.py
+│   └── execution.py
+│
+├── strategies/
+│   ├── __init__.py
+│   └── sma_crossover.py
 │
 ├── tests/
+│   ├── test_strategy.py
+│   ├── test_portfolio.py
+│   ├── test_execution.py
+│   └── test_performance.py
+│
 ├── main.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-## 🚀 Getting Started
+## Current Strategy
+
+### SMA Crossover — 20/50
+
+QuantLab currently implements a Simple Moving Average crossover strategy.
+
+- Short-term SMA: 20 days
+- Long-term SMA: 50 days
+- Buy signal: Short SMA crosses above long SMA.
+- Sell signal: Short SMA crosses below long SMA.
+
+Signals generated using closing prices are executed at the next trading day's opening price.
+
+## Backtesting Configuration
+
+| Parameter | Value |
+|---|---:|
+| Stock | RELIANCE.NS |
+| Historical Period | 5 Years |
+| Interval | Daily |
+| Initial Capital | ₹100,000 |
+| Short SMA | 20 |
+| Long SMA | 50 |
+| Transaction Cost | 0.1% per transaction |
+
+## Performance Metrics
+
+QuantLab calculates:
+
+- Total Return
+- Compound Annual Growth Rate (CAGR)
+- Annualized Volatility
+- Sharpe Ratio
+- Maximum Drawdown
+- Completed Trades
+- Winning and Losing Trades
+- Win Rate
+- Profit Factor
+- Average Winning and Losing Trade
+
+## Running the Project
 
 ### 1. Clone the repository
 
@@ -98,21 +116,15 @@ cd QuantLab
 ### 2. Create a virtual environment
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
 ### 3. Activate the environment
 
-**Windows:**
+Windows PowerShell:
 
 ```powershell
-venv\Scripts\activate
-```
-
-**macOS / Linux:**
-
-```bash
-source venv/bin/activate
+.venv\Scripts\Activate.ps1
 ```
 
 ### 4. Install dependencies
@@ -121,37 +133,68 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 5. Run the project
+### 5. Run QuantLab
 
-Execution instructions will be updated as the backtesting engine and dashboard are developed.
+```bash
+python main.py
+```
 
-## 🧪 Development Roadmap
+### 6. Run automated tests
 
-- [ ] Repository and development environment setup
-- [ ] Historical market data integration
-- [ ] Data cleaning and preprocessing
-- [ ] Custom backtesting engine
-- [ ] Portfolio and trade execution simulation
-- [ ] Technical trading strategies
-- [ ] Risk and performance analytics
-- [ ] Interactive Streamlit dashboard
-- [ ] Strategy benchmarking
-- [ ] Automated testing and validation
+```bash
+python -m pytest -v
+```
 
-## ⚠️ Disclaimer
+## Output Files
 
-QuantLab is an educational and research-oriented software project.
+The application generates the following files inside `data/processed/`:
 
-Backtested performance does not guarantee future results. Historical simulations may not fully represent real-world trading conditions, including liquidity constraints, slippage, transaction costs, and market impact.
+- `RELIANCE.NS_analysis.png` — Historical market analysis chart.
+- `RELIANCE.NS_equity_curve.csv` — Portfolio value over time.
+- `RELIANCE.NS_trade_history.csv` — Executed trade records.
+- `RELIANCE.NS_performance.csv` — Calculated performance metrics.
 
-This project does not provide financial or investment advice.
+Generated datasets and output files are excluded from Git through `.gitignore`.
 
-## 👨‍💻 Author
+## Current Limitations
+
+QuantLab is an actively developing project.
+
+The current implementation includes one trading strategy and has not yet implemented:
+
+- Buy-and-hold benchmark comparison.
+- Additional technical strategies such as RSI and MACD.
+- Advanced position sizing and risk management.
+- An interactive dashboard.
+- Walk-forward validation and broader robustness testing.
+
+The current SMA strategy is a research implementation, not a profitable trading system. Its historical performance should not be interpreted as an indication of future returns.
+
+## Development Roadmap
+
+- [x] Historical market data collection
+- [x] Data cleaning and validation
+- [x] SMA crossover strategy
+- [x] Portfolio management
+- [x] Trade execution engine
+- [x] Transaction cost modelling
+- [x] Equity curve generation
+- [x] Performance analytics
+- [x] Automated unit testing
+- [ ] Buy-and-hold benchmark
+- [ ] RSI and MACD strategies
+- [ ] Risk management and position sizing
+- [ ] Interactive dashboard
+- [ ] Advanced backtesting validation
+
+## Author
 
 **Agrim Johri**
 
-Computer Science Engineering Student | Aspiring Quantitative Finance Developer
+Computer Science Engineering Student | Python Developer | Aspiring Quantitative Developer
+
+GitHub: [Agrim-2009](https://github.com/Agrim-2009)
 
 ---
 
-*Built to explore the intersection of software engineering, mathematics, statistics, and quantitative finance.*
+*QuantLab — Building and testing quantitative trading strategies through code.*
