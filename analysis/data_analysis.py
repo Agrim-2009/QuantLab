@@ -110,7 +110,7 @@ def analyze_market_data(data, ticker="RELIANCE.NS"):
     chart_path = OUTPUT_DIR / f"{ticker}_analysis.png"
 
     plt.savefig(chart_path, dpi=150)
-    plt.show()
+    plt.close()
 
     print(f"\nChart saved to: {chart_path}")
 
